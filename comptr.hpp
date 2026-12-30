@@ -54,7 +54,7 @@ namespace comhelper{
 		using traits_type = Traits;
 		
 		com_ptr() = default;
-		constexpr com_ptr(std::nullptr_t):noexcept{}
+		constexpr com_ptr(std::nullptr_t)noexcept{}
 		
 		explicit com_ptr(pointer ptr_)noexcept:ptr(ptr_){}
 		explicit com_ptr(pointer ptr_, addref_t)noexcept:ptr(ptr_){
