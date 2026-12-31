@@ -75,11 +75,11 @@ namespace comhelper{
 		void swap(com_ptr<T>& other)noexcept{
 			ptr.swap(other.ptr);
 		}
-		pointer get()const noexcept{
+		auto get()const noexcept{
 			return ptr.get();
 		}
 		
-		pointer release()noexcept{
+		auto release()noexcept{
 			return ptr.release();
 		}
 		void reset(pointer ptr_ = nullptr)noexcept{
@@ -113,6 +113,11 @@ namespace comhelper{
 	template<typename T>
 	inline void swap(com_ptr<T>& val1, com_ptr<T>& val2)noexcept{
 		val1.swap(val2);
+	}
+
+	template<typename T>
+	inline auto get_pointer(com_ptr<T> const& ptr)noexcept{
+		return ptr.get();
 	}
 	
 	template<typename To, typename From>
